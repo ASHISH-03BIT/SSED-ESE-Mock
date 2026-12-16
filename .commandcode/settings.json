@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(bash --version)",
+      "Shell(bash -n verify.sh)",
+      "Shell(powershell -NoProfile -Command \"$files='README.md','verify.env','verify.sh','.gitignore'; foreach($f in $files){ $b=[System.IO.File]::ReadAllBytes((Join-Path (Get-Location) $f)); $crlf=0; for($i=0;$i -lt $b.Length-1;$i++){ if($b[$i] -eq 13 -and $b[$i+1] -eq 10){$crlf++} }; Write-Output ($f + ': bytes=' + $b.Length + ' CRLF=' + $crlf) }\")",
+      "powershell",
+      "Shell(./verify.sh:*)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}
