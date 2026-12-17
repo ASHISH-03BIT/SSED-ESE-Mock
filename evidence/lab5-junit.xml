@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="SSED-DevOps-Labs" tests="6" failures="0" skipped="0" timestamp="2026-12-17T15:50:01">
+  <testcase classname="lab5" name="TC5.1: Helm chart layout valid &amp; passes 'helm lint --strict'" time="1.021"></testcase>
+  <testcase classname="lab5" name="TC5.2: Anti-hardcoding: --set overrides dynamically render templates" time="1.627"></testcase>
+  <testcase classname="lab5" name="TC5.3: Lifecycle [1/4]: Install v1 in sandbox creates Revision 1" time="5.470"></testcase>
+  <testcase classname="lab5" name="TC5.4: Lifecycle [2/4]: Atomic upgrade to v2 creates Revision 2" time="7.096"></testcase>
+  <testcase classname="lab5" name="TC5.5: Lifecycle [3/4]: Rollback to v1 creates monotonic Revision 3" time="6.485"></testcase>
+  <testcase classname="lab5" name="TC5.6: Lifecycle [4/4]: Uninstall cleanly removes all K8s orphans" time="4.974"></testcase>
+</testsuite>

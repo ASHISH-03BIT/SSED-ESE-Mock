@@ -1,0 +1,103 @@
+{
+  "run_id": "ssed-verify-20261217-154918",
+  "timestamp": "2026-12-17T15:49:34+0000",
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "points_earned": 18,
+    "points_possible": 18
+  },
+  "tests": [
+    {
+      "id": "TC1.1",
+      "suite": "lab1",
+      "name": "Dockerfiles exist for frontend/backend & pass syntax audit",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 212,
+      "message": "Verified 2 Dockerfiles"
+    },
+    {
+      "id": "TC1.2",
+      "suite": "lab1",
+      "name": "Compose AST: shared user-defined bridge, depends_on & restart",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 819,
+      "message": "Shared bridge network='app-net', depends_on & restart verified"
+    },
+    {
+      "id": "TC1.3",
+      "suite": "lab1",
+      "name": "Compose AST: backend publishes zero external host ports",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 818,
+      "message": "Backend has 0 host-published ports in Compose AST"
+    },
+    {
+      "id": "TC1.4",
+      "suite": "lab1",
+      "name": "Runtime: frontend & backend containers running with 0 restarts",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 2839,
+      "message": "Both frontend and backend are running with 0 restarts"
+    },
+    {
+      "id": "TC1.5",
+      "suite": "lab1",
+      "name": "Runtime: containers share non-default custom bridge network",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 4526,
+      "message": "Verified runtime custom bridge network: taskflow-net"
+    },
+    {
+      "id": "TC1.6",
+      "suite": "lab1",
+      "name": "Runtime: internal DNS resolves backend service & TCP connects",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 1832,
+      "message": "Internal DNS resolved 'backend' and TCP:3000 reachable"
+    },
+    {
+      "id": "TC1.7",
+      "suite": "lab1",
+      "name": "Security: backend port unreachable from host network",
+      "status": "PASS",
+      "points": 1,
+      "max_points": 1,
+      "duration_ms": 1225,
+      "message": "Backend port 3000 confirmed unreachable from host"
+    },
+    {
+      "id": "TC1.8",
+      "suite": "lab1",
+      "name": "Nginx syntax valid & forwarding headers configured",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 3250,
+      "message": "Nginx syntax valid and all 4 reverse-proxy forwarding headers present"
+    },
+    {
+      "id": "TC1.9",
+      "suite": "lab1",
+      "name": "Nginx live HTTP proxy serves frontend & forwards API upstream",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 211,
+      "message": "Nginx live frontend (OK) and upstream proxy /api/ (HTTP 404)"
+    }
+  ]
+}

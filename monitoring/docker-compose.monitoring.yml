@@ -1,0 +1,35 @@
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    ports: ["9090:9090"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
+    networks: [taskflow-net]
+    depends_on: [grafana]
+  grafana:
+    image: grafana/grafana:latest
+    ports: ["3001:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./provisioning:/etc/grafana/provisioning:ro
+    networks: [taskflow-net]
+  node-exporter:
+    image: prom/node-exporter:latest
+    ports: ["9100:9100"]
+    networks: [taskflow-net]
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    ports: ["8085:8080"]
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    networks: [taskflow-net]
+networks:
+  taskflow-net:
+    external: true
+    name: taskflow-net

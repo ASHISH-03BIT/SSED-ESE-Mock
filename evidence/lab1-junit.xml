@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="SSED-DevOps-Labs" tests="9" failures="0" skipped="0" timestamp="2026-12-17T15:49:34">
+  <testcase classname="lab1" name="TC1.1: Dockerfiles exist for frontend/backend &amp; pass syntax audit" time="0.212"></testcase>
+  <testcase classname="lab1" name="TC1.2: Compose AST: shared user-defined bridge, depends_on &amp; restart" time="0.819"></testcase>
+  <testcase classname="lab1" name="TC1.3: Compose AST: backend publishes zero external host ports" time="0.818"></testcase>
+  <testcase classname="lab1" name="TC1.4: Runtime: frontend &amp; backend containers running with 0 restarts" time="2.839"></testcase>
+  <testcase classname="lab1" name="TC1.5: Runtime: containers share non-default custom bridge network" time="4.526"></testcase>
+  <testcase classname="lab1" name="TC1.6: Runtime: internal DNS resolves backend service &amp; TCP connects" time="1.832"></testcase>
+  <testcase classname="lab1" name="TC1.7: Security: backend port unreachable from host network" time="1.225"></testcase>
+  <testcase classname="lab1" name="TC1.8: Nginx syntax valid &amp; forwarding headers configured" time="3.250"></testcase>
+  <testcase classname="lab1" name="TC1.9: Nginx live HTTP proxy serves frontend &amp; forwards API upstream" time="0.211"></testcase>
+</testsuite>

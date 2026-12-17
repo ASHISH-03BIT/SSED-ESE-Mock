@@ -1,0 +1,175 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: taskflow-secrets
+type: Opaque
+stringData:
+  POSTGRES_PASSWORD: change_this_db_password
+  JWT_SECRET: change_me_before_real_use
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: taskflow-config
+data:
+  POSTGRES_DB: taskflow
+  POSTGRES_USER: taskflow_user
+  DATABASE_URL: postgresql://taskflow_user:change_this_db_password@postgres:5432/taskflow
+  REDIS_URL: redis://redis:6379
+  init.sql: |
+    CREATE TABLE IF NOT EXISTS users (
+      id SERIAL PRIMARY KEY,
+      name VARCHAR(100) NOT NULL,
+      email VARCHAR(255) UNIQUE NOT NULL,
+      password_hash TEXT NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE TABLE IF NOT EXISTS tasks (
+      id SERIAL PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      title VARCHAR(200) NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
+      status VARCHAR(20) NOT NULL DEFAULT 'Pending'
+        CHECK (status IN ('Pending', 'In Progress', 'Completed')),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_tasks_user_id ON tasks(user_id);
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+spec:
+  selector: { app: postgres }
+  ports: [{ port: 5432, targetPort: 5432 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: postgres }
+  template:
+    metadata:
+      labels: { app: postgres }
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports: [{ containerPort: 5432 }]
+          envFrom: [{ configMapRef: { name: taskflow-config } }]
+          env:
+            - { name: POSTGRES_PASSWORD, valueFrom: { secretKeyRef: { name: taskflow-secrets, key: POSTGRES_PASSWORD } } }
+          volumeMounts:
+            - { name: init-sql, mountPath: /docker-entrypoint-initdb.d/init.sql, subPath: init.sql, readOnly: true }
+      volumes:
+        - name: init-sql
+          configMap:
+            name: taskflow-config
+            items: [{ key: init.sql, path: init.sql }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+spec:
+  selector: { app: redis }
+  ports: [{ port: 6379, targetPort: 6379 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: redis }
+  template:
+    metadata:
+      labels: { app: redis }
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          ports: [{ containerPort: 6379 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ssed-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: ssed-backend }
+  template:
+    metadata:
+      labels: { app: ssed-backend }
+    spec:
+      containers:
+        - name: backend
+          image: localhost:5000/ssed-backend:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 3000 }]
+          envFrom: [{ configMapRef: { name: taskflow-config } }]
+          env:
+            - { name: JWT_SECRET, valueFrom: { secretKeyRef: { name: taskflow-secrets, key: JWT_SECRET } } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ssed-backend-svc
+spec:
+  type: ClusterIP
+  selector: { app: ssed-backend }
+  ports: [{ port: 3000, targetPort: 3000 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  type: ClusterIP
+  selector: { app: ssed-backend }
+  ports: [{ port: 3000, targetPort: 3000 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ssed-backend
+spec:
+  type: ClusterIP
+  selector: { app: ssed-backend }
+  ports: [{ port: 3000, targetPort: 3000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ssed-frontend
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: ssed-frontend }
+  template:
+    metadata:
+      labels: { app: ssed-frontend }
+    spec:
+      containers:
+        - name: frontend
+          image: localhost:5000/ssed-frontend:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 80 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ssed-frontend-svc
+spec:
+  type: NodePort
+  selector: { app: ssed-frontend }
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30080

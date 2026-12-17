@@ -1,0 +1,73 @@
+{
+  "run_id": "ssed-verify-20261217-154935",
+  "timestamp": "2026-12-17T15:50:01+0000",
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "points_earned": 18,
+    "points_possible": 18
+  },
+  "tests": [
+    {
+      "id": "TC5.1",
+      "suite": "lab5",
+      "name": "Helm chart layout valid & passes 'helm lint --strict'",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 1021,
+      "message": "Helm chart structure valid and passed 'helm lint --strict'"
+    },
+    {
+      "id": "TC5.2",
+      "suite": "lab5",
+      "name": "Anti-hardcoding: --set overrides dynamically render templates",
+      "status": "PASS",
+      "points": 4,
+      "max_points": 4,
+      "duration_ms": 1627,
+      "message": "Dynamic Go templating verified for tag, replicas, and service port"
+    },
+    {
+      "id": "TC5.3",
+      "suite": "lab5",
+      "name": "Lifecycle [1/4]: Install v1 in sandbox creates Revision 1",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 5470,
+      "message": "Sandbox install succeeded (ns=ssed-helm-154935-29079, Revision 1, tag=1.0.0)"
+    },
+    {
+      "id": "TC5.4",
+      "suite": "lab5",
+      "name": "Lifecycle [2/4]: Atomic upgrade to v2 creates Revision 2",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 7096,
+      "message": "Sandbox upgrade succeeded (Revision 2, live image contains 2.0.0)"
+    },
+    {
+      "id": "TC5.5",
+      "suite": "lab5",
+      "name": "Lifecycle [3/4]: Rollback to v1 creates monotonic Revision 3",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 6485,
+      "message": "Sandbox rollback succeeded (Revision 3 recorded; live image reverted to 1.0.0)"
+    },
+    {
+      "id": "TC5.6",
+      "suite": "lab5",
+      "name": "Lifecycle [4/4]: Uninstall cleanly removes all K8s orphans",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 4974,
+      "message": "Sandbox uninstall cleanly purged release and all Kubernetes resources (0 orphans)"
+    }
+  ]
+}
